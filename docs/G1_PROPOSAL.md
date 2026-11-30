@@ -1,5 +1,40 @@
 # G1 -- the 60/40 split (the first mainnet proposal)
 
+## Status 2026-11-29: executed
+
+G1 is executed: `stakingRewardShareBps` is 600. The transaction, its
+block and its receipt were read on 2026-11-30 from public keyless
+endpoints: the transaction and the block header on two of them, with
+the same values; the receipt and its logs on one
+(`bsc-dataseed.bnbchain.org`; the other refused the receipt of a block
+that old without a key). `state(0)` and `stakingRewardShareBps()` were
+read at block 136604722 (2026-11-30 11:16:25 UTC) on both endpoints,
+with the same results. The sections below this one are kept as dated
+history.
+
+| | |
+|---|---|
+| proposal id | 0 |
+| execute transaction | [`0xa2f78e8ebbd2fc461b96f7305a326ff7baf3b68399905503df0105c9f4c10eb4`](https://bscscan.com/tx/0xa2f78e8ebbd2fc461b96f7305a326ff7baf3b68399905503df0105c9f4c10eb4) |
+| execute block | 136445255, 2026-11-29 15:19:20 UTC, 186 s after the eta |
+| status | success |
+| to | the Governor `0x1397a7d25595B718BE6FEEDd42ed5E60F66E16De`, input `execute(0)` (`0xfe0d94c1` and the id), value 0 |
+| gas used | 114,198 at 0.05 gwei (0.0000057 BNB), the figure measured on the fork |
+| log 1, the DMN token | `ParamsUpdated("stakingRewardShareBps", 600)` |
+| log 2, the Timelock | `CallExecuted`, id `0x327167c8c5b3b82f24fb161d5f61ec3564453e4e525104a89db92ca8e034b405`, target the DMN token `0x160864F9945C52063A7c9f5dcd57C0C89eacbE6a`, value 0, data `0x6cf839b9…0258` = `setStakingRewardShareBps(600)` |
+| log 3, the Governor | `ProposalExecuted(0)` |
+| `state(0)` at block 136604722 | 5 = Executed |
+| `stakingRewardShareBps()` at block 136604722 | 600 |
+
+The receipt holds these three logs and no other, as on the fork (row
+R.9 below). `execute` is open to anyone; the sender's address is not
+recorded here. From this block on, the BNB of the marketing branch of
+each fee conversion splits 60 % to stakers and 40 % to the treasury
+(the Timelock). The execution itself moved no funds: at block
+136604722 the Timelock's BNB balance is 0, and the first BNB reaches
+it at the first fee conversion after execution. In the commands of
+"How to verify" below, `stakingRewardShareBps()` now returns 600.
+
 ## Status 2026-11-22: approved and queued
 
 G1 passed the vote and is queued in the Timelock. The values below

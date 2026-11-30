@@ -270,8 +270,10 @@ and partly already addressed; none is blocking.
   testnet it may coincide with the deployer, for testing only). The
   **marketing wallet** is not a wallet: it is the Timelock itself, set at
   deploy to the Timelock's predicted address, so the marketing share of the
-  fees — zero while `stakingRewardShareBps == 1000`, 40% after the first
-  vote — can only ever reach the treasury. The **migration treasury** is no
+  fees — zero while `stakingRewardShareBps` was 1000 (from launch to
+  2026-11-29), 40% since the first vote, G1, was executed on that day
+  (`docs/G1_PROPOSAL.md`) — can only ever reach the treasury. The
+  **migration treasury** is no
   longer a trust assumption at all: it IS the Timelock, derived at deploy
   from the same predicted address as the migration's governance and
   verified on-chain post-broadcast — there is no hand-typed treasury input

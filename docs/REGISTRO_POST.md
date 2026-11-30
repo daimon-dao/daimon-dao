@@ -34,8 +34,15 @@ times match the timestamps encoded in the tweet IDs.
 | 2026-11-22 | Telegram channel EN | G1 approved and queued: vote results and staking figures (see [G1_PROPOSAL.md](G1_PROPOSAL.md)). Card: "97.5% For", queued, executable from 29 Nov, 15:16 UTC | `g1_result_TG_en` | 16:37 TG channel EN: https://t.me/Daimon_one/89 |
 | 2026-11-22 | Telegram group IT | G1 approved and queued (IT): vote results and staking figures (see [G1_PROPOSAL.md](G1_PROPOSAL.md)). Card: "97,5% a favore", "In coda · eseguibile dal 29 nov, 16:16 ora italiana" | `g1_result_TG_it` | 16:37 TG group IT: https://t.me/Daimon_Official_Italian_Group/551 |
 | 2026-11-22 | X thread of 5 | G1 approved and queued: vote results and staking figures (see [G1_PROPOSAL.md](G1_PROPOSAL.md)). Card: "97.5% For", queued, executable from 29 Nov, 15:16 UTC | `g1_result_X_en` | 17:25 X: https://x.com/DaimonDAO/status/2124554753396842496 |
+| 2026-11-27 | Telegram group EN, Telegram group IT (pinned in both) | The group rules: text only, pinned in the two community groups; not a post of the announcements channel | none (text only) | 09:45 TG group EN: https://t.me/Daimon_Official_Group/262 · 09:45 TG group IT: https://t.me/Daimon_Official_Italian_Group/552 |
+| 2026-11-29 | Telegram channel EN | G1 executed: block 136445255, 2026-11-29 15:19:20 UTC, `stakingRewardShareBps` 600 (see [G1_PROPOSAL.md](G1_PROPOSAL.md)). Card: "G1 · executed", "60 / 40", "Of the BNB from fees: 60% to stakers, 40% to the treasury" | `g1_executed_TG_en` | 15:23 TG channel EN: https://t.me/Daimon_one/90 |
+| 2026-11-29 | Telegram group IT | G1 executed (IT): block 136445255, 2026-11-29 15:19:20 UTC, `stakingRewardShareBps` 600 (see [G1_PROPOSAL.md](G1_PROPOSAL.md)). Card: "G1 · eseguita", "60 / 40", "Dei BNB delle fee: 60% agli staker, 40% alla treasury" | `g1_executed_TG_it` | 15:23 TG group IT: https://t.me/Daimon_Official_Italian_Group/554 |
+| 2026-11-29 | X thread of 5 | G1 executed: block 136445255, 2026-11-29 15:19:20 UTC, `stakingRewardShareBps` 600 (see [G1_PROPOSAL.md](G1_PROPOSAL.md)). Card: "G1 · executed", "60 / 40", "Of the BNB from fees: 60% to stakers, 40% to the treasury" | `g1_executed_X_en` | 16:10 X: https://x.com/DaimonDAO/status/2127072594180678062 |
 
-Cards are the PNG files of the same name; they are not kept in the repository.
+Cards are the PNG files of the same name. From the G1 announcement of
+2026-10-30 onward they are kept in the repository, in
+[`social-assets/`](../social-assets/README.md), with the scripts that
+render them; the cards of the earlier posts are not in the repository.
 
 On 2026-10-16 Telegram was published after X, reversing the usual order
 (Telegram first, X about 45 minutes later).

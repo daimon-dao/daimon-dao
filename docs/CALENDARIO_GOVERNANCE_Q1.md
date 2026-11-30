@@ -31,6 +31,17 @@ post-broadcast lo confermano). Resta da votare solo la quota.
 G1   target TOKEN   setStakingRewardShareBps(600)
 ```
 
+**Stato al 2026-11-29: ESEGUITA** (proposta id 0). Tempi reali, UTC:
+creata il 2026-11-16 alle 12:00:17 (blocco 133923857); voto dal
+2026-11-17 12:00:17 al 2026-11-22 12:00:17; in coda il 2026-11-22 alle
+15:16:14 (blocco 135101474), quindi eseguibile dal 2026-11-29
+15:16:14; eseguita il 2026-11-29 alle 15:19:20 (blocco 136445255).
+`stakingRewardShareBps()` è 600 e `state(0)` è Executed (letti al
+blocco 136604722). A quel blocco il saldo BNB del Timelock è 0: i
+primi BNB arrivano alla prima conversione delle fee successiva
+all'esecuzione. Transazioni ed eventi in `docs/G1_PROPOSAL.md`. I
+paragrafi che seguono restano come scritti prima dell'esecuzione.
+
 **Data** (stato al 2026-10-29, blocco 130515281): proposta creata
 lunedì 2026-11-16 alle 12:00 UTC (snapshot = il blocco precedente a
 quello della propose: gli stake vanno minati prima); voto dal

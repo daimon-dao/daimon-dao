@@ -98,7 +98,8 @@ precedence, and the deployed code takes precedence over all of them:
 
 - [docs/TREASURY_POLICY_v1.0.md](docs/TREASURY_POLICY_v1.0.md) — the
   treasury: one governed contract, no operational wallet, what it holds
-  and what it will never do
+  and what it will never do (v1.2, in force since the execution of G1
+  on 2026-11-29)
 - [docs/DISCLAIMER_TERMS_v0.3_EN.md](docs/DISCLAIMER_TERMS_v0.3_EN.md) —
   legal disclaimer and terms of use (authoritative English text; an
   [Italian courtesy translation](docs/DISCLAIMER_TERMS_v0.3_IT.md) sits
@@ -107,9 +108,12 @@ precedence, and the deployed code takes precedence over all of them:
   the first quarter of mainnet governance, proposal by proposal, each
   written as a scenario before it exists
 - [docs/G1_PROPOSAL.md](docs/G1_PROPOSAL.md) — G1, the first proposal of
-  that calendar (the 60/40 split): the exact bytes, the timeline, the
-  mainnet-fork rehearsal ([script/g1/](script/g1/)) and how to verify it
-  before voting
+  that calendar (the 60/40 split), **executed on 2026-11-29** (proposal
+  id 0, block 136445255): since then, of the BNB from the marketing
+  branch of each fee conversion, 60 % goes to stakers and 40 % to the
+  treasury. The page keeps the exact bytes, the vote, the queue and
+  execution records, the mainnet-fork rehearsal
+  ([script/g1/](script/g1/)) and how to verify it
 - [docs/SCENARI_TESTNET.md](docs/SCENARI_TESTNET.md) — the test plan the
   two testnet campaigns executed (kept as the original plan)
 - [CHAPEL_L2_RESULTS.md](CHAPEL_L2_RESULTS.md) — the level-2 campaign

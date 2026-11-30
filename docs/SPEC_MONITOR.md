@@ -70,6 +70,13 @@ il cambio di configurazione va fatto il giorno stesso dell'esecuzione
 di G1 -- il bot vede `ParamsUpdated("stakingRewardShareBps", 600)` e
 può proporlo, ma non deve auto-riconfigurarsi.
 
+STATO AL 2026-11-29: G1 è stata eseguita al blocco 136445255
+(2026-11-29 15:19:20 UTC, `ParamsUpdated("stakingRewardShareBps", 600)`;
+record in `docs/G1_PROPOSAL.md`). Da quel blocco vale il verso "dopo
+G1" dell'invariante: BNB dal token al Timelock = NOTIFICATION con
+l'importo; URGENT ogni uscita dal Timelock non abbinata a
+un'operazione eseguita.
+
 DRENAGGIO DELLA POOL: leggere getReserves() della pair a ogni ciclo e
 confrontare con la lettura precedente. -20% in un blocco → urgente;
 -30% cumulativo in un'ora → urgente (copre il drenaggio graduale);
