@@ -1,0 +1,16 @@
+{
+  "chainId": "56",
+  "block": "139350639",
+  "blockHash": "0xea4482e590d05666740f5f9d8044a0982df42876c36685022173d9c2f5d28e6d",
+  "blockTimestamp": "1797275110",
+  "blockTime": "2026-12-14 19:05:10 UTC",
+  "pair": "0x40A97Ae210a44057603186B4BE92BAe719342AFA",
+  "reserveDmn": "4281603633274923848093098954",
+  "reserveWbnb": "2255324529935348301",
+  "timelockBnbAtThatBlock": "0",
+  "priceXAtDraft": "526747621",
+  "priceXLow": "342385953",
+  "priceXHigh": "711109289",
+  "bnbUsedAtDraftPrice": "14814814814638003972",
+  "note": "priceX = wei of BNB per DMN x 1e18. Proposal 4 executes while the pool price is inside [priceXLow, priceXHigh]."
+}

@@ -1,0 +1,85 @@
+{
+  "governor": "0x1397a7d25595B718BE6FEEDd42ed5E60F66E16De",
+  "proposeSignature": "propose(address,uint256,bytes,string)",
+  "proposeSelector": "0x82ff16c1",
+  "params": {
+    "valueWei": "20000000000000000000",
+    "bandPct": "35",
+    "amountDmn": "28125072066000000000000000000",
+    "amountEthMin": "9629629629514702582",
+    "liquidityDeadline": "1814313600",
+    "priceXLow": "342385953",
+    "priceXHigh": "711109289"
+  },
+  "proposals": [
+    {
+      "n": 1,
+      "title": "G2 - Fee exemption of the treasury",
+      "target": "0x160864F9945C52063A7c9f5dcd57C0C89eacbE6a",
+      "value": "0",
+      "signature": "setExcludedFromFee(address,bool)",
+      "args": [
+        "0xCdaa1CFe783a4DE642ca3Ed98A38bFdC16f30891",
+        "true"
+      ],
+      "data": "0x6612e66f000000000000000000000000cdaa1cfe783a4de642ca3ed98a38bfdc16f308910000000000000000000000000000000000000000000000000000000000000001",
+      "dataKeccak": "0xceda309dbff9f01798e44eebfd5ce2b3a37ba2b5c8fa3aa4e5e285bcb3c2deb8",
+      "descriptionBytes": "460",
+      "descriptionKeccak": "0xd240da04d7b32d8eaa35f07844631cbdab9816d5185145b1cac2a510da16369e",
+      "calldataBytes": "772",
+      "calldataKeccak": "0x44c60e968b46cb67b6c9330d5235e96b738072f100ea527b16bb8c222c99158e"
+    },
+    {
+      "n": 2,
+      "title": "G4 - Sweep of the unclaimed DMN",
+      "target": "0x76368b60514b145617385847aCFF7b7EA9764725",
+      "value": "0",
+      "signature": "sweepUnclaimed()",
+      "args": [],
+      "data": "0xc44337b4",
+      "dataKeccak": "0x078bbdc6b64c6e8f2f08038344e6fe37629e6f13488e8da832f182b44397b726",
+      "descriptionBytes": "461",
+      "descriptionKeccak": "0x2a64ff03d70eb47109786130d6c5a46e341aa2e7a4c12bca66a9b66bc1c58452",
+      "calldataBytes": "708",
+      "calldataKeccak": "0x2e2d9ed475280adb562fd9ecad384395d0e6000d093a9244a31a4f81161270cc"
+    },
+    {
+      "n": 3,
+      "title": "G4c - Allowance for the liquidity",
+      "target": "0x160864F9945C52063A7c9f5dcd57C0C89eacbE6a",
+      "value": "0",
+      "signature": "approve(address,uint256)",
+      "args": [
+        "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+        "28125072066000000000000000000"
+      ],
+      "data": "0x095ea7b300000000000000000000000010ed43c718714eb63d5aa57b78b54704e256024e00000000000000000000000000000000000000005ae083abc37010a8c1c80000",
+      "dataKeccak": "0x8c2f1d9337624e1295d0b32272ccaf8ac19d4512da8301156401948b0ae57789",
+      "descriptionBytes": "490",
+      "descriptionKeccak": "0x4c4b1c5a90472767613d38b308684d2ff237ba7a1da6f7528761e706260bfd0e",
+      "calldataBytes": "804",
+      "calldataKeccak": "0x8aee3bca9ee9de35661052b4292fad793f70a1d93dee89142ff9d11fc7406e42"
+    },
+    {
+      "n": 4,
+      "title": "G4c - Liquidity at home",
+      "target": "0x10ED43C718714eb63d5aA57B78B54704E256024E",
+      "value": "20000000000000000000",
+      "signature": "addLiquidityETH(address,uint256,uint256,uint256,address,uint256)",
+      "args": [
+        "0x160864F9945C52063A7c9f5dcd57C0C89eacbE6a",
+        "28125072066000000000000000000",
+        "28125072066000000000000000000",
+        "9629629629514702582",
+        "0xCdaa1CFe783a4DE642ca3Ed98A38bFdC16f30891",
+        "1814313600"
+      ],
+      "data": "0xf305d719000000000000000000000000160864f9945c52063a7c9f5dcd57c0c89eacbe6a00000000000000000000000000000000000000005ae083abc37010a8c1c8000000000000000000000000000000000000000000005ae083abc37010a8c1c8000000000000000000000000000000000000000000000000000085a35120c9ccdef6000000000000000000000000cdaa1cfe783a4de642ca3ed98a38bfdc16f30891000000000000000000000000000000000000000000000000000000006c243a80",
+      "dataKeccak": "0xf209ba9b69baccd9e61351f552015e5aa47b09c552f7a333975d690a71baecc7",
+      "descriptionBytes": "870",
+      "descriptionKeccak": "0x81eec8959f0928fa6cab2fab2ecba169bffce65e37ed5892e47fa9e3e8393e36",
+      "calldataBytes": "1316",
+      "calldataKeccak": "0x7ee4b4d54b8c586f67ea32cee33fcd8ed8228d4c802bc5eb2fe24f2d4e09508d"
+    }
+  ]
+}
