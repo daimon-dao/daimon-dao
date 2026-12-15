@@ -1,11 +1,11 @@
 # G4c -- the legacy pool's value comes home (four proposals)
 
-## Status 2026-12-14: final files, not yet proposed
+## Status 2026-12-15: the four proposals are on chain (ids 1-4); see On-chain status.
 
 The files in `docs/g4c/` are the **final** bytes of the four proposals: V = 20 BNB, band
 ±35%, computed at block 139350639 (2026-12-14 19:05:10 UTC). They were rehearsed, as they
-are, on a mainnet fork (see "Rehearsal"). Nothing in this file is on chain yet: ids,
-transactions and blocks are added below once the proposals are created.
+are, on a mainnet fork (see "Rehearsal"). The four proposals were created on chain on
+14-15/12/2026; their inputs are byte-identical to the files in docs/g4c.
 
 ## What the cycle does
 
@@ -29,7 +29,8 @@ sized on the BNB actually in the treasury.
 ## Why four proposals
 
 The Governor's `propose(address,uint256,bytes,string)` takes one target and one call. The
-cycle needs four calls, so it is four proposals, created 15 minutes apart in this order:
+cycle needs four calls, so it is four proposals, created in this order (planned 15 minutes
+apart; actual times under On-chain status):
 
 | # | Name | Target | Value | Call |
 |---|---|---|---|---|
@@ -143,9 +144,9 @@ and queued in the first second after its vote ends is executable at T + 13 days 
 **Every second of delay in sending `queue` moves that proposal's ETA by the same amount:
 each queue must be sent promptly after its vote ends.**
 
-Planned creation, the evening of 2026-12-14 (UTC), 15 minutes apart. The real times are
-recorded below when the proposals exist; if they shift, the order and the spacing stay
-and every time in the table shifts with them.
+Planned creation, the evening of 2026-12-14 (UTC), 15 minutes apart. The proposals were
+created later, in the same order, with gaps of about 22, 22 and 30 minutes; the actual
+times are under On-chain status. The table below is the plan.
 
 | # | Created | Vote opens | Vote ends | Queue from | ETA |
 |---|---|---|---|---|---|
@@ -156,12 +157,12 @@ and every time in the table shifts with them.
 
 ### On-chain status (15/12/2026)
 
-| Id | Call | Transaction hash | Created (UTC) | Vote ends (UTC) | Earliest ETA (UTC) |
-|---|---|---|---|---|---|
-| 1 | `setExcludedFromFee(Timelock, true)` | `0x43facd4e939621e7262ac89da5acc3193d1620058c938f30be08354a4419524d` | 2026-12-14 22:49:42 | 2026-12-20 22:49:42 | 2026-12-27 22:49:43 |
-| 2 | `sweepUnclaimed()` | `0xd25a7013b2cc972d9ce6f6466ad256b358d454b2cb4c40f1426a06d942ecbc9a` | 2026-12-14 23:12:07 | 2026-12-20 23:12:07 | 2026-12-27 23:12:08 |
-| 3 | `approve(router, D)` | `0x5aa2b2d7c85d8924b2feeb5126789b1dfa8f43514a71afc6cebe76741b2952be` | 2026-12-14 23:33:49 | 2026-12-20 23:33:49 | 2026-12-27 23:33:50 |
-| 4 | `addLiquidityETH(DMN, D, D, Emin, Timelock, deadline)` | `0x2d09519ab3941a39e73caaa6ab1800bc3a3c8aa787060351ff9023bd9a7a84f1` | 2026-12-15 00:04:13 | 2026-12-21 00:04:13 | 2026-12-28 00:04:14 |
+| Id | Call | Transaction hash | Block | Created (UTC) | Vote ends (UTC) | Earliest ETA (UTC) |
+|---|---|---|---|---|---|---|
+| 1 | `setExcludedFromFee(Timelock, true)` | `0x43facd4e939621e7262ac89da5acc3193d1620058c938f30be08354a4419524d` | 139380517 | 2026-12-14 22:49:42 | 2026-12-20 22:49:42 | 2026-12-27 22:49:43 |
+| 2 | `sweepUnclaimed()` | `0xd25a7013b2cc972d9ce6f6466ad256b358d454b2cb4c40f1426a06d942ecbc9a` | 139383505 | 2026-12-14 23:12:07 | 2026-12-20 23:12:07 | 2026-12-27 23:12:08 |
+| 3 | `approve(router, D)` | `0x5aa2b2d7c85d8924b2feeb5126789b1dfa8f43514a71afc6cebe76741b2952be` | 139386399 | 2026-12-14 23:33:49 | 2026-12-20 23:33:49 | 2026-12-27 23:33:50 |
+| 4 | `addLiquidityETH(DMN, D, D, Emin, Timelock, deadline)` | `0x2d09519ab3941a39e73caaa6ab1800bc3a3c8aa787060351ff9023bd9a7a84f1` | 139390450 | 2026-12-15 00:04:13 | 2026-12-21 00:04:13 | 2026-12-28 00:04:14 |
 
 The planned times above were superseded by these actual times; calldata and descriptions are unchanged.
 
@@ -187,6 +188,8 @@ G2 must be Executed before the BNB reach the Timelock: from that moment anyone c
 the liquidity, and without the exemption it would pay the 4% DMN transfer fee.
 
 ## Creating them (for the proposer)
+
+Done on 14-15/12/2026 (see On-chain status); the steps are kept as the record of the procedure.
 
 1. Check the files: `node script/g4c/G4C_verify.mjs --dir docs/g4c`.
 2. Send the four, in order, 15 minutes apart: 0 BNB to the Governor
@@ -225,8 +228,8 @@ The rehearsal harness, the run-4 report, the owner runbook, G4C_draft.mjs and th
 node script/g4c/G4C_verify.mjs --dir docs/g4c
 
 # with a BSC RPC of your choice (read-only): the wiring the calls rely on and,
-# once the proposals exist, that the Governor stores exactly the published ones
-node script/g4c/G4C_verify.mjs --dir docs/g4c --rpc <BSC RPC URL> --ids <id1,id2,id3,id4>
+# now that the proposals exist, that the Governor stores exactly the published ones
+node script/g4c/G4C_verify.mjs --dir docs/g4c --rpc <BSC RPC URL> --ids 1,2,3,4
 ```
 
 `G4C_params.json` holds five public numbers (V, the band, D, Emin, the deadline); D and
