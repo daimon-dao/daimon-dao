@@ -21,8 +21,7 @@ The treasury then pairs part of that BNB with DMN from the sweep and adds it to 
 DMN / WBNB pool. The LP tokens stay in the Timelock. This is the first use named in
 `TREASURY_POLICY` §6b ("Liquidity at home").
 
-In the owner's operation, a BNB transfer sent by mistake to the legacy DMX contract is
-returned to its sender (details in private notes).
+Separately from the four proposals, during the owner's operation the owner will return one past BNB transfer that a holder sent by mistake to the legacy DMX contract. It is a one-time decision for that single transfer: it is not a function of any contract and not a rule for other transfers. Nobody from the project will contact holders about it.
 
 This cycle is tranche 1. Tranche 2 of the old pool's BNB will be proposed after 28/12,
 sized on the BNB actually in the treasury.
@@ -154,6 +153,17 @@ and every time in the table shifts with them.
 | 2 sweep | 14/12 21:45 | 15/12 21:45 | 20/12 21:45 | 20/12 21:45:01 | 27/12 21:45:01 |
 | 3 allowance | 14/12 22:00 | 15/12 22:00 | 20/12 22:00 | 20/12 22:00:01 | **27/12 22:00:01** |
 | 4 liquidity | 14/12 22:15 | 15/12 22:15 | 20/12 22:15 | 20/12 22:15:01 | 27/12 22:15:01 |
+
+### On-chain status (15/12/2026)
+
+| Id | Call | Transaction hash | Created (UTC) | Vote ends (UTC) | Earliest ETA (UTC) |
+|---|---|---|---|---|---|
+| 1 | `setExcludedFromFee(Timelock, true)` | `0x43facd4e939621e7262ac89da5acc3193d1620058c938f30be08354a4419524d` | 2026-12-14 22:49:42 | 2026-12-20 22:49:42 | 2026-12-27 22:49:43 |
+| 2 | `sweepUnclaimed()` | `0xd25a7013b2cc972d9ce6f6466ad256b358d454b2cb4c40f1426a06d942ecbc9a` | 2026-12-14 23:12:07 | 2026-12-20 23:12:07 | 2026-12-27 23:12:08 |
+| 3 | `approve(router, D)` | `0x5aa2b2d7c85d8924b2feeb5126789b1dfa8f43514a71afc6cebe76741b2952be` | 2026-12-14 23:33:49 | 2026-12-20 23:33:49 | 2026-12-27 23:33:50 |
+| 4 | `addLiquidityETH(DMN, D, D, Emin, Timelock, deadline)` | `0x2d09519ab3941a39e73caaa6ab1800bc3a3c8aa787060351ff9023bd9a7a84f1` | 2026-12-15 00:04:13 | 2026-12-21 00:04:13 | 2026-12-28 00:04:14 |
+
+The planned times above were superseded by these actual times; calldata and descriptions are unchanged.
 
 All four ETAs are before the migration deadline (28/12 01:08:44 UTC).
 
