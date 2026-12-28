@@ -188,7 +188,7 @@
     "title": "Migrazione 1:1",
     "subtitle": "Converti i vecchi Daimon in DMN nuovi, uno a uno. I vecchi token vanno alla tesoreria della DAO.",
     "closesOn": "La migrazione chiude il {date} — mancano {countdown}.",
-    "closed": "La finestra di migrazione si è chiusa il {date}. Non è più possibile migrare da questa pagina: contatta la community della DAO per le opzioni disponibili.",
+    "closed": "La finestra di migrazione si è chiusa il {date}, come previsto dal codice: nessuno può riaprirla. I DMN non riscattati sono nella tesoreria della DAO. Attenzione: chi ti propone di migrare adesso, o ti scrive in privato per aiutarti, è un truffatore.",
     "treasuryWarning": "⚠ Il wallet connesso è la tesoreria della DAO, cioè la destinazione dei vecchi token: non può migrare se stesso (il contratto rifiuterebbe l'operazione). Connetti un altro wallet per provare la migrazione.",
     "step1": "Connetti",
     "detected": "Vecchi Daimon rilevati nel wallet:",
