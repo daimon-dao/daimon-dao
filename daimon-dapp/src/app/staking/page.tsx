@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { keepPreviousData } from "@tanstack/react-query";
 import { useAccount, useReadContract, useReadContracts } from "wagmi";
 import { useFormat } from "@/hooks/useFormat";
 import { ADDRESSES } from "@/config/contracts";
@@ -18,23 +19,18 @@ import { usePaused } from "@/components/PausedBanner";
 import {
   formatUnitsNumber,
 } from "@/lib/format";
+import { userLocksFrom } from "@/lib/locks";
 
 const token = { address: ADDRESSES.daimonV2, abi: daimonV2Abi } as const;
 const staking = { address: ADDRESSES.daimonStaking, abi: daimonStakingAbi } as const;
 
-// Limite di scansione dei lock su RPC pubblico; oltre, servira' un indexer.
-const MAX_LOCK_SCAN = 400;
+// An incomplete positions list is re-read on its own this many times, this far
+// apart, before the warning shows: right after a stake or a withdrawal the
+// public endpoints can answer from two different blocks for a few seconds.
+const AUTO_RETRIES = 2;
+const AUTO_RETRY_MS = 3_000;
 
 type LockOption = { index: number; duration: bigint; multiplierX1000: bigint; active: boolean };
-type Lock = {
-  id: number;
-  owner: `0x${string}`;
-  amount: bigint;
-  unlockTime: bigint;
-  multiplierX1000: bigint;
-  votingPowerGranted: bigint;
-  withdrawn: boolean;
-};
 
 export default function Staking() {
   const { t } = useI18n();
@@ -97,40 +93,95 @@ export default function Staking() {
   const myVotingPower = userData?.[2]?.result as bigint | undefined;
   const myReward = userData?.[3]?.result as bigint | undefined;
 
-  // --- Positions: scan locks by id (a small number on testnet) ---
-  const { data: nextLockId } = useReadContract({ ...staking, functionName: "nextLockId" });
-  const nLocks = Math.min(Number(nextLockId ?? 0n), MAX_LOCK_SCAN);
-  const { data: locksData } = useReadContracts({
-    contracts: Array.from({ length: nLocks }, (_, i) => ({
-      ...staking,
-      functionName: "locks" as const,
-      args: [BigInt(i)] as const,
-    })),
-    query: { enabled: nLocks > 0 && Boolean(address) },
+  // --- Positions: every lock id from 0 to nextLockId - 1, no cap ---
+  // The user's totalStaked travels in the SAME query as the locks, as its last
+  // entry: the list and the figure it is checked against (src/lib/locks.ts)
+  // are then read together and replaced together.
+  const {
+    data: nextLockId,
+    isError: nextIdError,
+    isFetching: nextIdFetching,
+    refetch: refetchNextId,
+  } = useReadContract({ ...staking, functionName: "nextLockId" });
+  const nLocks = Number(nextLockId ?? 0n);
+  const positionContracts = useMemo(
+    () =>
+      address
+        ? [
+            ...Array.from({ length: nLocks }, (_, i) => ({
+              ...staking,
+              functionName: "locks" as const,
+              args: [BigInt(i)] as const,
+            })),
+            { ...staking, functionName: "totalStaked" as const, args: [address] as const },
+          ]
+        : [],
+    [nLocks, address]
+  );
+  const {
+    data: positionsData,
+    isError: positionsError,
+    isFetching: positionsFetching,
+    isPlaceholderData: positionsStale,
+    refetch: refetchLocks,
+  } = useReadContracts({
+    contracts: positionContracts,
+    query: {
+      enabled: Boolean(address) && nextLockId !== undefined,
+      // While a new scan is on its way (nextLockId grew after a stake) the
+      // previous answer stays on screen instead of an empty list.
+      placeholderData: keepPreviousData,
+    },
   });
-  const myLocks: Lock[] = useMemo(() => {
-    if (!address || !locksData) return [];
-    return locksData
-      .map((r, id) => {
-        const t = r.result as
-          | readonly [`0x${string}`, bigint, bigint, bigint, bigint, bigint, boolean]
-          | undefined;
-        if (!t) return null;
-        return {
-          id,
-          owner: t[0],
-          amount: t[1],
-          unlockTime: t[3],
-          multiplierX1000: t[4],
-          votingPowerGranted: t[5],
-          withdrawn: t[6],
-        };
-      })
-      .filter(
-        (l): l is Lock =>
-          l !== null && l.owner.toLowerCase() === address.toLowerCase() && !l.withdrawn
-      );
-  }, [locksData, address]);
+  const mine = useMemo(() => {
+    // Split by the answer's own length, not by nLocks: a kept previous answer
+    // belongs to a shorter scan.
+    const all = positionsData as
+      | readonly { status?: "success" | "failure"; result?: unknown }[]
+      | undefined;
+    if (!all || all.length === 0) return userLocksFrom(undefined, address, undefined);
+    const last = all[all.length - 1];
+    const totalStaked =
+      last?.status === "success" && typeof last.result === "bigint" ? last.result : undefined;
+    return userLocksFrom(all.slice(0, -1), address, totalStaked);
+  }, [positionsData, address]);
+  const myLocks = mine.locks;
+
+  const refetchPositions = useCallback(() => {
+    void refetchNextId();
+    void refetchLocks();
+  }, [refetchNextId, refetchLocks]);
+
+  // The four states of the list. "empty" needs totalStaked read as 0 (that is
+  // what complete means with nothing found): a failed or missing read can
+  // never produce it.
+  // (A kept previous answer that is no longer being replaced is a failed scan:
+  // it is not "busy", so it ends as incomplete, with the retry button.)
+  const positionsBusy =
+    nextIdFetching ||
+    positionsFetching ||
+    (positionsData === undefined && !nextIdError && !positionsError);
+  const positionsComplete = !positionsStale && mine.complete;
+  const positionsIncomplete = isConnected && !positionsComplete && !positionsBusy;
+  const [autoRetries, setAutoRetries] = useState(0);
+  useEffect(() => {
+    if (positionsComplete) setAutoRetries(0);
+  }, [positionsComplete]);
+  useEffect(() => {
+    if (!positionsIncomplete || autoRetries >= AUTO_RETRIES) return;
+    const id = window.setTimeout(() => {
+      setAutoRetries((n) => n + 1);
+      refetchPositions();
+    }, AUTO_RETRY_MS);
+    return () => window.clearTimeout(id);
+  }, [positionsIncomplete, autoRetries, refetchPositions]);
+  const positionsState: "loading" | "complete" | "empty" | "incomplete" = positionsComplete
+    ? myLocks.length === 0
+      ? "empty"
+      : "complete"
+    : positionsIncomplete && autoRetries >= AUTO_RETRIES
+      ? "incomplete"
+      : "loading";
 
   // --- Simulator (works even without a wallet, spec §6) ---
   const amount = useMemo(() => {
@@ -299,8 +350,12 @@ export default function Staking() {
           {isConnected && <DataOwner address={address} />}
           {!isConnected ? (
             <p className="mt-3 text-sm text-secondario">{t("staking.connectPositions")}</p>
-          ) : myLocks.length === 0 ? (
+          ) : positionsState === "empty" ? (
             <p className="mt-3 text-sm text-secondario">{t("staking.noPositions")}</p>
+          ) : myLocks.length === 0 ? (
+            positionsState === "loading" && (
+              <p className="mt-3 text-sm text-secondario">{t("staking.loadingPositions")}</p>
+            )
           ) : (
             <div className="mt-3 divide-y divide-bordi">
               {myLocks.map((l) => {
@@ -341,10 +396,16 @@ export default function Staking() {
             </div>
           )}
           <TxStatus phase={withdrawTx.phase} hash={withdrawTx.hash} errorMessage={withdrawTx.errorMessage} notice={withdrawTx.notice} />
-          {Number(nextLockId ?? 0n) > MAX_LOCK_SCAN && (
-            <p className="mt-2 text-xs text-secondario">
-              {t("staking.scanNote", { n: f.number(MAX_LOCK_SCAN, 0) })}
-            </p>
+          {isConnected && positionsState === "incomplete" && (
+            <div
+              className="mt-3 rounded-xl border border-oro/50 bg-oro/10 px-4 py-3 text-sm text-oro"
+              role="alert"
+            >
+              <p>{t("staking.incompletePositions")}</p>
+              <button className="btn-outline mt-3" onClick={refetchPositions}>
+                {t("staking.retry")}
+              </button>
+            </div>
           )}
         </div>
 

@@ -39,6 +39,7 @@ export type PhaseKey =
   | "succeeded"
   | "timelock"
   | "ready"
+  | "awaitingFunds"
   | "executed"
   | "canceled";
 
@@ -57,6 +58,7 @@ export const PROPOSAL_PHASE: Record<
   succeeded: { labelKey: "governance.phase.succeeded", badgeClass: "bg-verde/20 text-verde" },
   timelock: { labelKey: "governance.phase.timelock", badgeClass: "bg-oro/20 text-oro" },
   ready: { labelKey: "governance.phase.ready", badgeClass: "bg-verde/20 text-verde" },
+  awaitingFunds: { labelKey: "governance.phase.awaitingFunds", badgeClass: "bg-oro/20 text-oro" },
   executed: { labelKey: "governance.phase.executed", badgeClass: "bg-verde/20 text-verde" },
   canceled: { labelKey: "governance.phase.canceled", badgeClass: "bg-secondario/20 text-secondario" },
 };
@@ -80,12 +82,20 @@ export const ProposalState = {
  * voteEnd for the countdowns); the Timelock's readyTimestamp splits Queued
  * into "in timelock" and "ready". state() not read yet -> "loading", never a
  * guessed phase.
+ *
+ * "awaitingFunds": the Timelock pays the proposal's value from its own balance
+ * (DaimonTimelock.execute: target.call{value: value}(data)), and the dApp's
+ * execute sends no BNB with the transaction, so a Queued proposal whose delay
+ * has passed still reverts while the Timelock holds less than value. That
+ * phase is reported only when the balance WAS read and is below value; with
+ * the balance not read the answer is the same as without the argument.
  */
 export function phaseOf(
   state: number | undefined,
   p: ProposalTuple,
   now: number,
-  timelockReadyTs?: bigint
+  timelockReadyTs?: bigint,
+  timelockBalance?: bigint
 ): { key: PhaseKey; countdownTo?: number; countdownLabelKey?: string } {
   switch (state) {
     case ProposalState.Canceled:
@@ -117,7 +127,12 @@ export function phaseOf(
           countdownLabelKey: "governance.countdown.executableIn",
         };
       }
-      if (ready !== undefined && ready > 0) return { key: "ready" };
+      if (ready !== undefined && ready > 0) {
+        if (timelockBalance !== undefined && timelockBalance < p[2]) {
+          return { key: "awaitingFunds" };
+        }
+        return { key: "ready" };
+      }
       return { key: "timelock" };
     }
     default:

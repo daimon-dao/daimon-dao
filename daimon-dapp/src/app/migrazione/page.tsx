@@ -208,7 +208,7 @@ export default function Migrazione() {
         </div>
       )}
 
-      {isTreasury && (
+      {!deadlineExpired && isTreasury && (
         <div className="rounded-xl border border-oro/50 bg-oro/10 px-4 py-3 text-sm text-oro">
           {t("migration.treasuryWarning")}
         </div>
@@ -237,7 +237,9 @@ export default function Migrazione() {
             </button>
           </div>
         </div>
-      ) : (
+      ) : deadlineExpired ? null : (
+        // Window closed: claim() reverts for everyone, so the three steps are
+        // not offered at all. Only the notice above remains.
         <div className="space-y-4">
           <Step n={1} title={t("migration.step1")} active={!step1Done} done={step1Done}>
             {isConnected ? (
