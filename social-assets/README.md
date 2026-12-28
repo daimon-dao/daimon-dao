@@ -51,6 +51,17 @@ SVG rebuild.
 | `proposals_X_en.png` | 1600×900 | X post — voting opens for the four proposals: "22:49 UTC" as the giant figure, "15 December · voting opens", "Four proposals. From the old pool to the new one." Rendered by `scripts/proposals.mjs`. |
 | `proposals_TG_en.png` | 1200×1200 | Telegram — the same "voting opens" card, English. Rendered by `scripts/proposals.mjs`. |
 | `proposals_TG_it.png` | 1200×1200 | Telegram — the same card, Italian, the same instant in Italian time: "23:49", "15 dicembre · si apre il voto", "Quattro proposte. Dalla vecchia pool alla nuova." Rendered by `scripts/proposals.mjs`. |
+| `lastdays_X_en.png` | 1600×900 | X post — last days of the migration: "8" as the giant figure, "days left · 28 December", "The window closes in code." Rendered by `scripts/lastdays.mjs`. |
+| `lastdays_TG_en.png` | 1200×1200 | Telegram — the same "last days" card, English. Rendered by `scripts/lastdays.mjs`. |
+| `lastdays_TG_it.png` | 1200×1200 | Telegram — the same card, Italian: "8", "giorni · 28 dicembre", "La finestra si chiude nel codice." Rendered by `scripts/lastdays.mjs`. |
+| `peace_X_en.png` | 1600×900 | X post — season's greetings: "There’s room for everyone.", "Happy holidays, and a world of peace", beside a generative scene (seed 20261225, dots only): the world as one sphere of equal cream dots, no countries, with one string of equal gold lights around it. Drawn by `scripts/wishes.mjs`. |
+| `peace_TG_en.png` | 1200×1200 | Telegram — the same greetings card, English, the sphere above the text. Drawn by `scripts/wishes.mjs`. |
+| `peace_TG_it.png` | 1200×1200 | Telegram — the same card, Italian: "Qui c’è posto per tutti.", "Buone feste, e un mondo di pace". Drawn by `scripts/wishes.mjs`. |
+| `scripts/wishes.mjs` | — | The script that draws the three `peace_*` cards as SVG (`node wishes.mjs <daimon-logo.svg> <out dir>`); the PNGs are made from the SVGs with `rsvg-convert` and the Inter font. It also draws the `newyear_*` cards (seed 20261231), which are not in this folder. |
+| `phoenix_X_en.png` | 1600×900 | X post — "The phoenix": "The new one carries the old.", "From DMX to DMN", beside a generative scene (seed 20261228, dots only): a phoenix of gold and cream dots rises from embers and ash and holds an egg of cream dots. Drawn by `scripts/phoenix.mjs`. |
+| `phoenix_TG_en.png` | 1200×1200 | Telegram — the same "phoenix" card, English, the scene above the text. Drawn by `scripts/phoenix.mjs`. |
+| `phoenix_TG_it.png` | 1200×1200 | Telegram — the same card, Italian: "La nuova porta con sé la vecchia.", "Da DMX a DMN". Drawn by `scripts/phoenix.mjs`. |
+| `scripts/phoenix.mjs` | — | The script that draws the three `phoenix_*` cards as SVG (`node phoenix.mjs <daimon-logo.svg> <out dir>`); the PNGs are made from the SVGs with `rsvg-convert` and the Inter font. |
 | `github-preview.png` | 1280×640 | Repository social preview (Settings → Social preview). |
 | `logo-512.png` | 512×512 | Square logo (disc + gold ring, transparent corners): root README header, the GitHub organization avatar and daimon.money. Same bytes as `brand/daimon-logo-ring-512.png`. Rendered by `scripts/brand.mjs`. |
 | `brand/` | — | The logo's source of truth (`Logo_DMN_Official.ai`), its SVG rebuild, the gold-ring version (`daimon-logo-ring.svg`) and their PNGs. Which file to use where: [brand/README.md](brand/README.md). |
