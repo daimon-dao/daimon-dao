@@ -224,8 +224,16 @@ so only the container's CID is published and compared.
 
 ## Operational notes
 
-- The staking positions list scans locks by id (up to 400): on mainnet with
-  many stakers an event indexer will be needed (phase 2).
+- The staking positions list reads every lock id, from 0 to `nextLockId - 1`,
+  with no cap, and checks the result: the list is complete only when the
+  amounts found add up to the contract's `totalStaked(user)`
+  (`src/lib/locks.ts`). When they do not (a failed or missing read), the page
+  shows what it found with a warning and a retry button, never "no active
+  positions". The cost grows with the number of locks ever created (one
+  `eth_call` per about 28 ids): an event indexer will be needed well before
+  the tens of thousands (phase 2).
+- Unit tests of the pure helpers (no test runner dependency):
+  `node --test "test/*.test.mjs"`, with Node 24 or later.
 - Countdowns use the browser clock; the "real" state is always re-checked
   on-chain by the contracts at transaction time.
 - No tracker/analytics. No sensitive data in localStorage (only the theme
