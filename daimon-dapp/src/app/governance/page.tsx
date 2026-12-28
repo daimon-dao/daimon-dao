@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useAccount, useReadContract, useReadContracts } from "wagmi";
+import { useAccount, useBalance, useReadContract, useReadContracts } from "wagmi";
 import { isAddress, isHex } from "viem";
 import { ADDRESSES } from "@/config/contracts";
 import { daimonGovernorAbi } from "@/config/abis/daimonGovernor";
@@ -163,6 +163,17 @@ function ProposalCard({
   });
   const readyTs = operation ? (operation as readonly [bigint, boolean, boolean])[0] : undefined;
 
+  // The Timelock pays the proposal's value from its own BNB: read its balance
+  // for a Queued proposal that sends any. Not read (or failed) = undefined,
+  // and the card then behaves as it did without this read.
+  const { data: timelockBalance } = useBalance({
+    address: ADDRESSES.daimonTimelock,
+    query: {
+      enabled: stateData === ProposalState.Queued && p !== undefined && p[2] > 0n,
+      refetchInterval: 30_000,
+    },
+  });
+
   // user's voting power AT THE SNAPSHOT + hasVoted (spec §7)
   const { data: voterData } = useReadContracts({
     contracts:
@@ -186,7 +197,7 @@ function ProposalCard({
 
   // (post-creation highlight: gold ring for a few seconds)
 
-  const phase = phaseOf(stateData as number | undefined, p, now, readyTs);
+  const phase = phaseOf(stateData as number | undefined, p, now, readyTs, timelockBalance?.value);
   const info = PROPOSAL_PHASE[phase.key];
 
   const forVotes = p[9];
@@ -343,6 +354,19 @@ function ProposalCard({
             }
           >
             {t("governance.executeLocked")}
+          </button>
+        )}
+        {phase.key === "awaitingFunds" && (
+          <button
+            className="btn-outline"
+            disabled
+            title={t("governance.awaitingFundsTitle", {
+              available:
+                timelockBalance !== undefined ? f.tokenExact(timelockBalance.value, "BNB") : "…",
+              needed: f.tokenExact(p[2], "BNB"),
+            })}
+          >
+            {t("governance.executeBtn")}
           </button>
         )}
         {phase.key === "ready" && (

@@ -146,6 +146,7 @@
       "succeeded": "Succeeded",
       "timelock": "In timelock",
       "ready": "Ready for execution",
+      "awaitingFunds": "Awaiting funds",
       "executed": "Executed",
       "canceled": "Canceled"
     },
@@ -172,6 +173,7 @@
     "queueBtn": "Queue (7-day timelock)",
     "executeLocked": "Execute (in timelock)",
     "executableFrom": "Executable from {date}",
+    "awaitingFundsTitle": "The Timelock holds {available} and this proposal sends {needed}: executing it now would fail.",
     "executeBtn": "Execute",
     "newProposal": "New proposal (advanced mode)",
     "thresholdInfo": "Proposing requires at least {threshold} voting power.",
