@@ -91,7 +91,7 @@ Works EVEN without a connected wallet (all public on-chain reads).
 - Progress from 1000B toward 21B, gold fill
 - Labels: "1000B → 21B", the amount burned
 - Below, the key sentence always visible:
-  "At the floor, burning stops for good: the supply cannot go any lower."
+  "At the floor, the contract stops burning: the code does not let the supply go any lower."
   (the floor is a bound, not a guaranteed
   destination — tokens in lost wallets can keep the burn permanently above
   it; see protocol paper 6.2)

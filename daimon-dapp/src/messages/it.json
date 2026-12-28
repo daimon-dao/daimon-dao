@@ -110,7 +110,7 @@
     "deflationRange": "{from} → {to}",
     "burnedAmount": "{amount} bruciati",
     "floorLabel": "floor: {floor}",
-    "floorNote": "Al floor il burn si ferma per sempre: la supply non può scendere oltre.",
+    "floorNote": "Al floor il contratto smette di bruciare: il codice non lascia scendere la supply più in basso.",
     "yourStaking": "Il tuo staking",
     "connectForStaking": "Connetti il wallet per vedere posizioni e reward.",
     "inStake": "In stake: ",
