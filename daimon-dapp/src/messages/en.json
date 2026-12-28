@@ -110,7 +110,7 @@
     "deflationRange": "{from} → {to}",
     "burnedAmount": "{amount} burned",
     "floorLabel": "floor: {floor}",
-    "floorPromise": "If and when the floor is reached, 100% of revenue will go to stakers",
+    "floorNote": "At the floor, the contract stops burning: the code does not let the supply go any lower.",
     "yourStaking": "Your staking",
     "connectForStaking": "Connect your wallet to see positions and rewards.",
     "inStake": "Staked: ",

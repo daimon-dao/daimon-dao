@@ -263,7 +263,7 @@ export default function Dashboard() {
           <span>{t("dashboard.floorLabel", { floor: f.compact(minSupply ?? SUPPLY_FLOOR) })}</span>
         </div>
         <p className="mt-4 rounded-lg bg-oro/10 px-4 py-3 text-center text-sm font-medium text-oro">
-          {t("dashboard.floorPromise")}
+          {t("dashboard.floorNote")}
         </p>
       </div>
 
