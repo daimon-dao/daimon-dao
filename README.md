@@ -56,9 +56,9 @@ performed. **External audit by Zenith complete** — the [full report](https://g
 is published and the audited code range is frozen at tag
 [`audit-final`](https://github.com/daimon-dao/daimon-dao/releases/tag/audit-final).
 
-**The migration window is open until 2026-12-28 01:08:44 UTC**
-(`migrationDeadline` 1798420124): DMX holders swap 1:1 for DMN on
-[app.daimon.money](https://app.daimon.money). Every launch step — each
+**The migration window closed on 2026-12-28 at 01:08:44 UTC**
+(`migrationDeadline` 1798420124): DMX no longer converts to DMN.
+The app is at [app.daimon.money](https://app.daimon.money). Every launch step — each
 transaction, each read-back, the deviations and the incident during the
 pause — is recorded in the
 **[mainnet launch record](docs/MAINNET_LAUNCH_RECORD.md)**.
