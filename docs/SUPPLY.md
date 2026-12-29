@@ -68,8 +68,10 @@ two legacy project wallets on DMX (see [TEAM_HOLDINGS.md](TEAM_HOLDINGS.md)
 and the [protocol paper v0.3](protocol-paper/protocol_paper_EN.md), §11.5)
 do not claim, apart from the initial-liquidity quota exchanged before the
 migration window opened: their DMN stayed in the Migration contract and
-reached the Timelock with the sweep, two balances the formula subtracts. They
-are never counted as circulating, before or after the deadline.
+reached the Timelock with the sweep, two balances the formula subtracts.
+They are not counted as circulating while they sit in the treasury; like
+every other DMN held there, they enter the figure only if a public vote
+moves them out.
 
 ## Recompute it yourself
 
@@ -125,9 +127,11 @@ For reference, inside the circulating figure at the same block:
 
 During the migration the Migration balance fell with every `claim()` and
 the circulating figure rose by the same amount. Since the window closed,
-two things move the circulating figure: a public vote that takes DMN out
-of the treasury or brings DMN into it, and burns (a buyback sends DMN to
-the dead address, which takes them out of the figure). The total supply
+the circulating figure moves with the treasury's balance and with burns.
+A public vote can take DMN out of the treasury; its balance also grows a
+little by itself, because the treasury receives the 1 % reflection like
+any other holder, and anyone can send DMN to it. A buyback sends DMN to
+the dead address, which takes them out of the figure. The total supply
 changes only when `burnDeadBalanceToFloor()` burns. Every figure here is a
 snapshot at its block.
 
