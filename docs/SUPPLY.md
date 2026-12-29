@@ -21,9 +21,11 @@ DMN has 18 decimals. All on-chain values below are in wei (10^-18 DMN).
 ## Definitions
 
 **Max supply: 1,000,000,000,000 DMN.** The whole supply was minted once, at
-deployment, to the Migration contract (`INITIAL_SUPPLY`). The contract has
-no mint function: the supply can only go down, through the burn described
-next, and never below the floor `MIN_SUPPLY` = 21,000,000,000 DMN.
+deployment, to the Migration contract (`INITIAL_SUPPLY`). This is what the
+deployed code does today: it has no mint function, so the supply can only
+go down, through the burn described next, and the burn stops at the floor
+`MIN_SUPPLY` = 21,000,000,000 DMN. The token is upgradeable, and only a
+passed public vote followed by the seven-day delay can change its code.
 
 **Total supply = `totalSupply()`.** The token's own counter, already net of
 burns: `burnDeadBalanceToFloor()` removes DMN sent to the dead address from
@@ -35,7 +37,7 @@ move without a vote, or ever:**
 
 | Subtracted | Why |
 |---|---|
-| `balanceOf(Migration)` | DMN reserved one-for-one for DMX holders who have not migrated yet. They leave the contract only through `claim()`, which hands them to a holder (and so into circulation), or, once the window has closed, through the sweep to the Timelock (below). |
+| `balanceOf(Migration)` | The DMN that were reserved one-for-one for DMX holders during the migration. The migration closed on 2026-12-28 at 01:08:44 UTC: `claim()` no longer works, and the unclaimed DMN were swept to the Timelock by public vote on 2026-12-28 (below). The row stays because the formula and the command still read this balance. |
 | `balanceOf(dead address)` | Unrecoverable. Between a buyback and the next `burnDeadBalanceToFloor()` call they still appear in `totalSupply()`; this term removes them. |
 | `balanceOf(Timelock)` | The DAO treasury. Moves only by a passed Governor vote followed by the hard-coded seven-day delay. |
 
@@ -51,18 +53,22 @@ Not subtracted, on purpose:
   contract's automatic swap, which sells them on the market; small and
   transient.
 
-**After the migration deadline, 2026-12-28 01:08:44 UTC** (the on-chain
-`effectiveMigrationDeadline()`, 1798420124), the unclaimed DMN are swept
-from the Migration contract to the Timelock by `sweepUnclaimed()`; the
-formula already excludes them there, so the circulating figure does not
-jump on the sweep.
+**The migration window closed on 2026-12-28 at 01:08:44 UTC** (the
+on-chain `effectiveMigrationDeadline()`, 1798420124). On 2026-12-28 the
+unclaimed DMN were swept from the Migration contract to the Timelock by
+`sweepUnclaimed()`, executed by public vote. The sweep did not change the
+circulating figure, because both balances are subtracted. On the same day
+another public vote moved DMN from the treasury into the DMN/WBNB pool:
+28,125,072,066 DMN is the amount in the proposal (see
+[G4C_PROPOSAL.md](G4C_PROPOSAL.md)). Those DMN count as circulating from
+then on.
 
 **The project's own legacy tokens are already out of the figure.** The
 two legacy project wallets on DMX (see [TEAM_HOLDINGS.md](TEAM_HOLDINGS.md)
 and the [protocol paper v0.3](protocol-paper/protocol_paper_EN.md), §11.5)
 do not claim, apart from the initial-liquidity quota exchanged before the
-migration window opened: their DMN stay in the Migration contract and
-reach the Timelock at the sweep, two balances the formula subtracts. They
+migration window opened: their DMN stayed in the Migration contract and
+reached the Timelock with the sweep, two balances the formula subtracts. They
 are never counted as circulating, before or after the deadline.
 
 ## Recompute it yourself
@@ -92,7 +98,40 @@ awk -v t="$TS" -v m="$MIG" -v d="$DEAD" -v l="$TL" 'BEGIN { printf "circulating 
   double-precision subtraction, exact to well under 0.01 DMN at this
   magnitude; for the exact circulating wei, subtract the raw integers.
 
-## Values read on 2026-10-12
+## Values read on 2026-12-29
+
+Block **142,194,537**, timestamp 1798555725 = **2026-12-29 14:48:45 UTC**,
+read with direct calls (`eth_call` at that block) through one endpoint,
+`bsc-dataseed.bnbchain.org`.
+
+| | wei | DMN |
+|---|---|---|
+| `totalSupply()` | 1000000000000000000000000000000 | 1,000,000,000,000 |
+| `balanceOf(Migration)` | 0 | 0 |
+| `balanceOf(dead address)` | 0 | 0 |
+| `balanceOf(Timelock)` | 530519919800317697897341985299 | 530,519,919,800.317697897341985299 |
+| **Circulating** | **469480080199682302102658014701** | **469,480,080,199.682302102658014701** |
+
+So, at that block:
+
+- **Total supply: 1,000,000,000,000 DMN** (no burn has happened yet).
+- **Circulating supply: 469,480,080,199.68 DMN**, 46.95 % of the total.
+- **Max supply: 1,000,000,000,000 DMN.**
+
+For reference, inside the circulating figure at the same block:
+`balanceOf(Staking)` 424,543,316,710.24 DMN (42.45 % of the total),
+`balanceOf(pair)` 32,142,275,729.48 DMN, the token contract's own balance
+143,202,006.69 DMN.
+
+During the migration the Migration balance fell with every `claim()` and
+the circulating figure rose by the same amount. Since the window closed,
+two things move the circulating figure: a public vote that takes DMN out
+of the treasury or brings DMN into it, and burns (a buyback sends DMN to
+the dead address, which takes them out of the figure). The total supply
+changes only when `burnDeadBalanceToFloor()` burns. Every figure here is a
+snapshot at its block.
+
+## Earlier reading: 2026-10-12
 
 Block **127,249,896**, timestamp 1791825673 = **2026-10-12 17:21:13 UTC**,
 read through `bsc-rpc.publicnode.com` and reproduced through
@@ -117,19 +156,16 @@ For reference, inside the circulating figure at the same block:
 `balanceOf(pair)` 4,872,085,683.64 DMN, the token contract's own balance
 342,384,457.44 DMN.
 
-The migration balance falls with every `claim()` and the circulating figure
-rises by the same amount; both are snapshots. The total supply is not a
-snapshot: it changes only when `burnDeadBalanceToFloor()` burns.
-
 ## How this maps to the listing forms
 
 - **CoinGecko** (new coin listing form): Max Supply, Total Supply and
-  Circulating Supply as the amounts above; the dead address under *Burned
-  Wallet*; the Migration contract and the Timelock under *Vested/Locked
-  Wallet*; no supply API (the API fields are optional; the project does
-  not run one, the chain is the source).
+  Circulating Supply as the amounts of the 2026-12-29 reading; the dead
+  address under *Burned Wallet*; the Timelock under *Vested/Locked
+  Wallet*, now the only such wallet holding DMN (the Migration contract
+  holds none since the sweep); no supply API (the API fields are
+  optional; the project does not run one, the chain is the source).
 - **CoinMarketCap** (*Add cryptoasset* form): Circulating, Total and Max
-  Supply as exact unit counts (341039478454, 1000000000000,
+  Supply as exact unit counts (469480080199, 1000000000000,
   1000000000000); *API endpoint* fields `NA`; the three excluded addresses
   listed in the Annex A sheet as reserve addresses, with this document as
   the reference.
