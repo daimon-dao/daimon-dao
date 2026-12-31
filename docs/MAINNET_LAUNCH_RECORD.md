@@ -6,6 +6,10 @@ read back from mined state after the step, before the next one.
 
 ## Status -- MIGRATION WINDOW OPEN
 
+*Note of 2026-12-31: the window closed on 2026-12-28 at 01:08:44 UTC, as
+scheduled. The status below is the launch record and is kept as it was
+written.*
+
 | | |
 |---|---|
 | **window opened** | **2026-09-29 20:06:24 UTC**, block 124777699 (11b) |

@@ -1,8 +1,9 @@
 # Daimon dApp
 
-Official Daimon DAO frontend: on-chain dashboard, 1:1 migration, vote-escrow
-staking and governance. Next.js 15 (App Router, React 19) + TypeScript +
-TailwindCSS + wagmi v2/viem. Static build compatible with Vercel.
+Official Daimon DAO frontend: on-chain dashboard, vote-escrow staking and
+governance, plus the page of the 1:1 migration, closed on 2026-12-28.
+Next.js 15 (App Router, React 19) + TypeScript + TailwindCSS + wagmi
+v2/viem. Static build compatible with Vercel.
 
 It is a subfolder of the contracts monorepo (deliberate choice: the ABIs are
 generated directly from the Foundry artifacts in `../out`, same git history,

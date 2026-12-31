@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Daimon DAO",
-    "description": "Official Daimon (DMN) dApp: 1:1 migration, vote-escrow staking and on-chain governance on BNB Chain."
+    "description": "Official Daimon (DMN) dApp: vote-escrow staking, on-chain governance and protocol data on BNB Chain."
   },
   "banner": {
     "testnet": "Test environment — BSC Testnet · tokens and data have no real value",

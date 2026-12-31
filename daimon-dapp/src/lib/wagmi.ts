@@ -22,7 +22,7 @@ const wcProjectId = process.env.NEXT_PUBLIC_WC_PROJECT_ID;
 // honest signal (docs/IPFS_MIRROR.md, "WalletConnect").
 const wcMetadata = {
   name: "Daimon DAO",
-  description: "Daimon (DMN): 1:1 migration, vote-escrow staking and on-chain governance on BNB Chain.",
+  description: "Daimon (DMN): vote-escrow staking, on-chain governance and protocol data on BNB Chain.",
   url: APP_URL,
   icons: [`${APP_URL}/apple-icon.png`],
 };
