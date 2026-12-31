@@ -16,8 +16,10 @@
 
 Daimon is a BEP-20 token with reflection, vote-escrow staking, on-chain
 governance and a public timelock, on BNB Chain / PancakeSwap. No owner, no
-mint function, an immutable supply floor at 21 billion: everything is
-verifiable on-chain, and the deployer renounces every role after deploy.
+mint function, a supply floor at 21 billion set as a constant in the code:
+everything is verifiable on-chain, and the deployer renounced every role
+after deploy. The token contract is upgradeable, and only a passed public
+vote followed by the seven-day timelock can change its code.
 The Zenith security audit is complete — every finding fixed or accepted
 with a written rationale, and the exact audited code range is frozen
 forever at tag `audit-final`.
@@ -27,8 +29,10 @@ forever at tag `audit-final`.
 - **No owner, no mint.** Control belongs to the DAO via the Timelock; the
   deployer holds no role after deploy (verified on-chain and by the
   invariants).
-- **Immutable 21B floor.** The supply can only decrease (deflationary burn)
-  and never below `MIN_SUPPLY`, enforced at the code level.
+- **21B supply floor.** In the deployed code the supply can only decrease
+  (deflationary burn), and burning stops at `MIN_SUPPLY`, a constant.
+  Changing that takes an upgrade of the token: a public vote and seven days
+  of public notice.
 - **Public 7-day timelock** on every governance action — a reaction window
   for the community, valid for the DAO itself too.
 - **Vote-escrow.** Voting power derives only from tokens locked over time,
@@ -79,13 +83,13 @@ proxy are in the [launch record](docs/MAINNET_LAUNCH_RECORD.md).
 | Contract | Address |
 |---|---|
 | **DMN** — the token (`DaimonV2`, UUPS proxy) | [`0x160864F9945C52063A7c9f5dcd57C0C89eacbE6a`](https://bscscan.com/address/0x160864F9945C52063A7c9f5dcd57C0C89eacbE6a) |
-| Migration (`DaimonMigration`) — DMX → DMN, 1:1 | [`0x76368b60514b145617385847aCFF7b7EA9764725`](https://bscscan.com/address/0x76368b60514b145617385847aCFF7b7EA9764725) |
+| Migration (`DaimonMigration`) — DMX → DMN, 1:1, closed on 2026-12-28 | [`0x76368b60514b145617385847aCFF7b7EA9764725`](https://bscscan.com/address/0x76368b60514b145617385847aCFF7b7EA9764725) |
 | Staking (`DaimonStaking`) | [`0xBb596e7308D6C5AED55cEC597D372840Cbe575b1`](https://bscscan.com/address/0xBb596e7308D6C5AED55cEC597D372840Cbe575b1) |
 | Governor (`DaimonGovernor`) | [`0x1397a7d25595B718BE6FEEDd42ed5E60F66E16De`](https://bscscan.com/address/0x1397a7d25595B718BE6FEEDd42ed5E60F66E16De) |
 | Timelock (`DaimonTimelock`) — the treasury, holds the LP | [`0xCdaa1CFe783a4DE642ca3Ed98A38bFdC16f30891`](https://bscscan.com/address/0xCdaa1CFe783a4DE642ca3Ed98A38bFdC16f30891) |
 | PancakeSwap v2 pair DMN/WBNB — the launch pool | [`0x40A97Ae210a44057603186B4BE92BAe719342AFA`](https://bscscan.com/address/0x40A97Ae210a44057603186B4BE92BAe719342AFA) |
 | Guardian — Safe multisig, 2-of-3: cancel and 14-day pauses only, until 2029-09-28 | [`0x37F45839765AD3418E29c97d5D92407Ddbf5c7a8`](https://bscscan.com/address/0x37F45839765AD3418E29c97d5D92407Ddbf5c7a8) |
-| DMX — the old token, migrating to DMN | [`0x36EbA94407B53c631eE822C219e94580fadd67c7`](https://bscscan.com/address/0x36EbA94407B53c631eE822C219e94580fadd67c7) |
+| DMX — the old token; it no longer converts to DMN | [`0x36EbA94407B53c631eE822C219e94580fadd67c7`](https://bscscan.com/address/0x36EbA94407B53c631eE822C219e94580fadd67c7) |
 
 ## Status of decisions
 
