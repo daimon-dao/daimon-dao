@@ -1,5 +1,5 @@
 // Behaviour checks of the NORMAL (Vercel) build served by `next start`, to confirm the mirror branch
-// leaves it unchanged: security headers, the ring logo, terms v0.3, the migration page clean on load,
+// leaves it unchanged: security headers, the ring logo, terms v0.4, the migration page clean on load,
 // wallet connect with the mock wallet, both languages (cookie + Accept-Language) and both themes.
 //   BASE=http://127.0.0.1:3006 node vercel-check.mjs
 // Reads go to the real public RPCs (mainnet); the mock wallet only connects, it sends nothing.
@@ -33,9 +33,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const brand = createHash("sha256").update(lf(readFileSync(new URL("../../social-assets/brand/daimon-logo-ring.svg", import.meta.url)))).digest("hex");
   ok(logo.status === 200 && served === brand, "ring logo identical to social-assets/brand/daimon-logo-ring.svg (line endings normalised)");
   const terms = await (await fetch(BASE + "/terms")).text();
-  ok(terms.includes("DISCLAIMER_TERMS_v0.3_EN.md"), "terms page is v0.3 (EN source link)");
+  ok(terms.includes("DISCLAIMER_TERMS_v0.4_EN.md"), "terms page is v0.4 (EN source link)");
   const termsIt = await (await fetch(BASE + "/terms/it")).text();
-  ok(termsIt.includes("DISCLAIMER_TERMS_v0.3_IT.md"), "terms/it page is v0.3 (IT source link)");
+  ok(termsIt.includes("DISCLAIMER_TERMS_v0.4_IT.md"), "terms/it page is v0.4 (IT source link)");
   const it = await (await fetch(BASE + "/", { headers: { "accept-language": "it-IT,it;q=0.9" } })).text();
   ok(it.includes('<html lang="it"') && it.includes("Connetti"), "Accept-Language it -> Italian server HTML");
   const cookieEn = await (await fetch(BASE + "/", { headers: { "accept-language": "it-IT", cookie: "daimon-locale=en" } })).text();
@@ -52,7 +52,7 @@ page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + 
 await page.evaluateOnNewDocument((addr) => {
   if (!sessionStorage.getItem("init")) {
     sessionStorage.setItem("init", "1");
-    localStorage.setItem("daimon-terms", JSON.stringify({ version: "0.3", acceptedAt: "2026-10-03T00:00:00Z" }));
+    localStorage.setItem("daimon-terms", JSON.stringify({ version: "0.4", acceptedAt: "2026-10-03T00:00:00Z" }));
     localStorage.setItem("daimon-theme", "dark");
   }
   const provider = {

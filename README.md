@@ -104,9 +104,9 @@ precedence, and the deployed code takes precedence over all of them:
   treasury: one governed contract, no operational wallet, what it holds
   and what it will never do (v1.2, in force since the execution of G1
   on 2026-11-29)
-- [docs/DISCLAIMER_TERMS_v0.3_EN.md](docs/DISCLAIMER_TERMS_v0.3_EN.md) —
+- [docs/DISCLAIMER_TERMS_v0.4_EN.md](docs/DISCLAIMER_TERMS_v0.4_EN.md) —
   legal disclaimer and terms of use (authoritative English text; an
-  [Italian courtesy translation](docs/DISCLAIMER_TERMS_v0.3_IT.md) sits
+  [Italian courtesy translation](docs/DISCLAIMER_TERMS_v0.4_IT.md) sits
   alongside)
 - [docs/CALENDARIO_GOVERNANCE_Q1.md](docs/CALENDARIO_GOVERNANCE_Q1.md) —
   the first quarter of mainnet governance, proposal by proposal, each
@@ -195,7 +195,7 @@ deep" without it) and EVM `shanghai` for BSC. See `foundry.toml`.
 > warranties. Nothing here is an offer, solicitation, or financial advice;
 > statements about future development are intent, not promises. No entity
 > operates the protocol and no one is obliged to maintain it; you interact
-> directly with immutable smart contracts on a public blockchain, at your
+> directly with smart contracts on a public blockchain, at your
 > own risk. Digital assets can lose all value. Use of the software may be
 > restricted in your jurisdiction — you are solely responsible for
 > compliance with your local laws. Where this text and the deployed code

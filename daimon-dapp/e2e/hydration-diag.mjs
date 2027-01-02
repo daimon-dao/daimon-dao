@@ -20,7 +20,7 @@ if (mobile === "1") {
 await page.evaluateOnNewDocument(() => {
   if (sessionStorage.getItem("init")) return;
   sessionStorage.setItem("init", "1");
-  localStorage.setItem("daimon-terms", JSON.stringify({ version: "0.3", acceptedAt: "2026-10-03T00:00:00Z" }));
+  localStorage.setItem("daimon-terms", JSON.stringify({ version: "0.4", acceptedAt: "2026-10-03T00:00:00Z" }));
   localStorage.setItem("daimon-theme", "dark");
 });
 const errors = [];

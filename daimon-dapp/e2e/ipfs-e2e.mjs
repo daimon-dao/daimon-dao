@@ -117,7 +117,7 @@ async function openPage({ inject = true, mobile = false, fork = true, theme = "d
   await page.evaluateOnNewDocument((theme, terms, storage) => {
     if (sessionStorage.getItem("e2e-init")) return;
     sessionStorage.setItem("e2e-init", "1");
-    if (terms) localStorage.setItem("daimon-terms", JSON.stringify({ version: "0.3", acceptedAt: "2026-10-03T00:00:00Z" }));
+    if (terms) localStorage.setItem("daimon-terms", JSON.stringify({ version: "0.4", acceptedAt: "2026-10-03T00:00:00Z" }));
     localStorage.setItem("daimon-theme", theme);
     for (const [k, v] of Object.entries(storage)) localStorage.setItem(k, v);
   }, theme, terms, storage);
@@ -368,7 +368,7 @@ async function terms() {
   await page.goto(url("/staking/"), { waitUntil: "networkidle0" });
   const s2 = await pageState(page);
   const stored = await page.evaluate(() => localStorage.getItem("daimon-terms"));
-  const ok = gated && !s1.gate && !s2.gate && /"version":"0.3"/.test(stored ?? "");
+  const ok = gated && !s1.gate && !s2.gate && /"version":"0.4"/.test(stored ?? "");
   console.log(`terms gate: shown=${gated} afterAccept=${s1.gate} onNextPage=${s2.gate} stored=${stored} -> ${ok ? "ok" : "FAILED"}`);
   if (!ok) process.exitCode = 1;
   report("terms", errors, requests);
