@@ -49,7 +49,7 @@ always advertises `https://app.daimon.money` (`APP_URL`).
 
 **The interface blocks no one**: `RESTRICTED_COUNTRIES`
 ([src/config/restricted.ts](src/config/restricted.ts)) is empty by decision
-(2026-09-29), and DISCLAIMER_TERMS v0.3 §5 states that access is not
+(2026-09-29), and DISCLAIMER_TERMS v0.4 §5 states that access is not
 restricted by location. With the list empty,
 [src/middleware.ts](src/middleware.ts) returns at its first line and no
 request is affected, whatever headers it carries.

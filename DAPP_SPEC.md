@@ -229,7 +229,7 @@ Executed/Defeated/Canceled → status badge
    first interaction and require explicit acceptance before enabling any
    contract interaction.
 10. Jurisdiction restriction — DECISION 2026-09-29: the frontend does NOT
-    restrict access by location (DISCLAIMER_TERMS v0.3 §5: each user is
+    restrict access by location (DISCLAIMER_TERMS v0.4 §5: each user is
     responsible for lawful use where they are). The edge mechanism exists
     but is dormant: RESTRICTED_COUNTRIES in daimon-dapp/src/config/
     restricted.ts is empty; filling it switches the restriction on, and
